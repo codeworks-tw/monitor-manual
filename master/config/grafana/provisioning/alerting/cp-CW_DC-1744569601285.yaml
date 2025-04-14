@@ -1,0 +1,13 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: CW_DC
+      receivers:
+        - uid: deitafu7t4935b
+          type: discord
+          settings:
+            message: '<@&1361166806873800764> {{ template "default.message" . }} '
+            title: Grafana Alerting - {{ template "default.title" . }}
+            url: https://discord.com/api/webhooks/***REMOVED***
+            use_discord_username: true
+          disableResolveMessage: false
