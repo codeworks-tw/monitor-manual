@@ -33,10 +33,11 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
    vi docker-compose.yml
    ```
 
-2. Set up basic authentication by creating a `.htpasswd` file:
+2. Set up basic authentication by creating a `.htpasswd` file which would be used in nginx for basic auth control:
    ```shell
    # Replace 'username' and 'password' with your desired credentials
    echo "(username):$(echo -n '(password)' | openssl passwd -apr1 -stdin)" > .htpasswd
+   # echo "cw:$(echo -n '***REMOVED***' | openssl passwd -apr1 -stdin)" > .htpasswd
    ```
 
 ### 3. Start the Containers
@@ -52,14 +53,25 @@ Ensure that port 8080 is accessible on your machine. You may need to:
 - Configure your firewall to allow traffic on port 8080
 - Ensure the port is not being used by other services
 
-### 5. Update prometheus.yml target list on host machine
+### 5. Add target machine to master machine 
+
+> ***Operations below are for master machine***
 
 1. Locate the prometheus.yml configuration file:
    ```shell
-   vi prometheus.yml
+   # Must Use nano to edit this file. 
+   # Because we are mounting 'file-to-file' below, 
+   # using vim will change the file's inode on save, which breaks the Docker volume link.
+   # 
+   # (master/docker-compose-light.yml)
+   # volumes:
+   #   - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+   #
+   # (Note: If we switched to folder-to-folder mounting, vim would work fine.)
+   nano prometheus.yml
    ```
 
-2. Add your target endpoints to the `scrape_configs` section. Example:
+2. Add your target endpoints to the `scrape_configs` section on master node. Example:
    ```yaml
    scrape_configs:
     - job_name: 'node-status'
@@ -81,9 +93,15 @@ Ensure that port 8080 is accessible on your machine. You may need to:
 
 3. Restart the Prometheus container to apply changes:
    ```shell
-   docker compose restart prometheus
-   # or
+   # 1. Validate syntax (Run this first)
+   docker exec prometheus promtool check config /etc/prometheus/prometheus.yml
+
+   # 2. Apply changes
+   # Option A: Hot reload (Recommended - Zero downtime)
    docker exec prometheus kill -HUP 1
+
+   # Option B: Full restart
+   docker compose restart prometheus
    ```
 
 ## Additional Information
