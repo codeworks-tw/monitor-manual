@@ -84,6 +84,12 @@ def query_prometheus(query: str, time: float):
     response.raise_for_status()
     return result
 
+def get_prometheus_targets():
+    request_url = f"{PROMETHEUS_BASE_URL}/api/v1/targets"
+    response = requests.get(request_url)
+    result = response.json()
+    response.raise_for_status()
+    return result['data']
 
 def get_grafana_annotations(dashboardUID: str = 'cel9ij7o23ev4a', type: str = 'alert'):
     headers = {"Authorization": f"Bearer {GRAFANA_TOKEN}"}

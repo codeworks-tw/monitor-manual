@@ -97,7 +97,7 @@ class ReportConfig:
             dashboard_uid=request_json.get("dashboard_uid"),
             year=year,
             month=month,
-            summary_instances=request_json.get('summary_instances'),
+            summary_instances=request_json.get('summary_instances', []),
             report_from=request_json.get("report_from", str(start_ts)),
             report_to=request_json.get("report_to", str(end_ts)),
             report_servergroup=request_json.get("report_servergroup", DEFAULT_SERVERGROUP),
@@ -125,7 +125,7 @@ class ReportConfig:
         if not 1 <= self.month <= 12:
             errors.append("month must be between 1 and 12")
 
-        if not self.summary_instances or len(self.summary_instances) == 0:
-            errors.append("summary_instances cannot be empty")
+        # if not self.summary_instances or len(self.summary_instances) == 0:
+        #     errors.append("summary_instances cannot be empty")
 
         return errors

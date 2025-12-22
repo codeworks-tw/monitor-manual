@@ -99,3 +99,7 @@ GET https://monitor-report-30508068041.asia-east1.run.app?
     --project=codeworks-457009
   ```
 
+# Development in Local
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="service-account.json" && functions-framework --target=main
+```

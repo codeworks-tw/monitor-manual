@@ -13,6 +13,32 @@ from compute_engine import ComputeEngineInstance
 from report_config import ReportConfig
 from constants import *
 
+def get_default_instances():
+    prometheus_targets = utils.get_prometheus_targets()
+    active_targets = prometheus_targets.get('activeTargets', [])
+    temp_list = []
+
+    for target in active_targets:
+        labels = target.get('labels', {})
+        
+        if target.get('scrapePool') == 'node-status' and 'report_order' in labels:
+            group_name = labels.get('group', 'Unknown').capitalize()
+            instance_ip = labels.get('instance', 'Unknown')
+            ip_only = instance_ip.split(':')[0]
+            sid = labels.get('sid')
+
+            # One-liner to handle sid inclusion
+            display_name = f"{group_name} {sid} - {ip_only}" if sid else f"{group_name} - {ip_only}"
+
+            temp_list.append({
+                "name": display_name,
+                "source": instance_ip,
+                "report_order": int(labels['report_order'])
+            })
+            
+    # Sort and remove the temporary sort key
+    return sorted(temp_list, key=lambda x: x['report_order'])
+
 @utils.timer
 def generate_maintenance_summary_report(config: ReportConfig):
     """Generate HTML summary report and convert it to PDF.
@@ -30,7 +56,9 @@ def generate_maintenance_summary_report(config: ReportConfig):
     customer_name = config.customer_name
     spreadsheet_id = config.spreadsheet_id
     spreadsheet_tab_name = config.spreadsheet_tab_name
-    summary_instances = config.summary_instances
+    # use default instances if summary_instances is empty
+    summary_instances = config.summary_instances if len(config.summary_instances) > 0 else get_default_instances()
+
     # Setup Jinja2 environment
     # Update the path to the current directory's parent directory for templates
     template_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
