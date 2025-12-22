@@ -76,6 +76,7 @@ services:
       --agree-tos
       --no-eff-email
       --non-interactive
+      --force-renewal
       -d monitor.codeworkstw.com
     network_mode: host
     restart: "no"
