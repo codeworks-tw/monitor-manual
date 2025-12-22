@@ -20,7 +20,6 @@
   "fiscalYearStartMonth": 0,
   "gnetId": 893,
   "graphTooltip": 1,
-  "id": 10,
   "links": [],
   "panels": [
     {
@@ -154,13 +153,13 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\", group=~\"prd\", instance=~\"$instance\"}[$__interval])) * 100)",
+          "expr": "100 - (avg by (sid, instance) (rate(node_cpu_seconds_total{mode=\"idle\", group=~\"prd\", instance=~\"$instance\"}[$__interval])) * 100)",
           "format": "time_series",
           "hide": false,
           "instant": false,
           "interval": "",
           "intervalFactor": 2,
-          "legendFormat": "{{instance}}",
+          "legendFormat": "Prd {{sid}} - {{instance}}",
           "metric": "",
           "range": true,
           "refId": "C",
@@ -298,11 +297,11 @@
             "uid": "PB01748D44C4D79F9"
           },
           "editorMode": "code",
-          "expr": "100 * (1 - sum(node_memory_MemAvailable_bytes{group=~\"prd\", instance=~\"$instance\"}) by (instance) / sum(node_memory_MemTotal_bytes{group=~\"prd\", instance=~\"$instance\"}) by (instance))",
+          "expr": "100 * (1 - sum(node_memory_MemAvailable_bytes{group=~\"prd\", instance=~\"$instance\"}) by (sid, instance) / sum(node_memory_MemTotal_bytes{group=~\"prd\", instance=~\"$instance\"}) by (sid, instance))",
           "hide": false,
           "interval": "",
           "intervalFactor": 2,
-          "legendFormat": "{{instance}}",
+          "legendFormat": "Prd {{sid}} - {{instance}}",
           "metric": "",
           "range": true,
           "refId": "C",
@@ -438,13 +437,13 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "100 * (sum(node_filesystem_size_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (instance, mountpoint) - sum(node_filesystem_free_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (instance, mountpoint)) / sum(node_filesystem_size_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (instance, mountpoint)",
+          "expr": "100 * (sum(node_filesystem_size_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (sid, instance, mountpoint) - sum(node_filesystem_free_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (sid, instance, mountpoint)) / sum(node_filesystem_size_bytes{mountpoint=~\"^/($|mnt.*)\", group=~\"prd\", instance=~\"$instance\"}) by (sid, instance, mountpoint)",
           "format": "time_series",
           "hide": false,
           "instant": false,
           "interval": "",
           "intervalFactor": 2,
-          "legendFormat": "{{instance}} - {{mountpoint}}",
+          "legendFormat": "Prd {{sid}} - {{instance}} - {{mountpoint}}",
           "metric": "",
           "range": true,
           "refId": "C",
@@ -580,9 +579,9 @@
             "uid": "PB01748D44C4D79F9"
           },
           "editorMode": "code",
-          "expr": "sum(rate(node_disk_read_bytes_total{group=~\"prd\", instance=~\"$instance\"}[$__interval])) by (instance)",
+          "expr": "sum(rate(node_disk_read_bytes_total{group=~\"prd\", instance=~\"$instance\"}[$__interval])) by (sid, instance)",
           "intervalFactor": 2,
-          "legendFormat": "READ {{instance}}",
+          "legendFormat": "READ Prd {{sid}} - {{instance}}",
           "range": true,
           "refId": "A",
           "step": 600
@@ -593,10 +592,10 @@
             "uid": "PB01748D44C4D79F9"
           },
           "editorMode": "code",
-          "expr": "-sum(rate(node_disk_written_bytes_total{group=~\"prd\", instance=~\"$instance\"}[$__interval])) by (instance)",
+          "expr": "-sum(rate(node_disk_written_bytes_total{group=~\"prd\", instance=~\"$instance\"}[$__interval])) by (sid, instance)",
           "hide": false,
           "intervalFactor": 2,
-          "legendFormat": "WRITE {{instance}}",
+          "legendFormat": "WRITE Prd {{sid}} - {{instance}}",
           "range": true,
           "refId": "B",
           "step": 600
@@ -730,9 +729,9 @@
             "uid": "PB01748D44C4D79F9"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_network_receive_bytes_total{id=\"/\", group=~\"prd\", instance=~\"$instance\"}[$interval])) by (instance)",
+          "expr": "sum(rate(container_network_receive_bytes_total{id=\"/\", group=~\"prd\", instance=~\"$instance\"}[$interval])) by (sid, instance)",
           "intervalFactor": 2,
-          "legendFormat": "IN {{instance}}",
+          "legendFormat": "IN Prd {{sid}} - {{instance}}",
           "range": true,
           "refId": "A",
           "step": 600
@@ -743,10 +742,10 @@
             "uid": "PB01748D44C4D79F9"
           },
           "editorMode": "code",
-          "expr": "- sum(rate(container_network_transmit_bytes_total{id=\"/\", group=~\"prd\", instance=~\"$instance\"}[$interval])) by (instance)",
+          "expr": "- sum(rate(container_network_transmit_bytes_total{id=\"/\", group=~\"prd\", instance=~\"$instance\"}[$interval])) by (sid, instance)",
           "hide": false,
           "intervalFactor": 2,
-          "legendFormat": "OUT  {{instance}}",
+          "legendFormat": "OUT  Prd {{sid}} - {{instance}}",
           "range": true,
           "refId": "B",
           "step": 600
@@ -2237,7 +2236,7 @@
       "type": "timeseries"
     }
   ],
-  "refresh": "",
+  "refresh": "5s",
   "schemaVersion": 39,
   "tags": [],
   "templating": {
@@ -2411,7 +2410,7 @@
     ]
   },
   "time": {
-    "from": "now-15m",
+    "from": "now-5m",
     "to": "now"
   },
   "timeRangeUpdatedDuringEditOrView": false,
@@ -2443,6 +2442,6 @@
   "timezone": "browser",
   "title": "[五感十築專案] 伺服器執行情況報表",
   "uid": "aemb9gd5hjabkc",
-  "version": 14,
+  "version": 17,
   "weekStart": ""
 }
