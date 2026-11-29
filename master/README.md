@@ -75,6 +75,21 @@ cp config/prometheus.template.yml config/prometheus.yml
 vi config/prometheus.yml
 ```
 
+`config/prometheus.yml` holds the scrape targets and basic auth passwords, so it is git-ignored. Keep it on the host only.
+
+### 1.1 Set Up Secrets (`.env`)
+
+Docker Compose reads `master/.env` automatically. It is git-ignored; create it on the host:
+
+```shell
+cat > .env <<'EOF'
+GF_SECURITY_ADMIN_PASSWORD=<grafana admin password>
+EOF
+chmod 600 .env
+```
+
+The Discord webhook URLs for Grafana alerting are not in git either: the contact point files under `config/grafana/provisioning/alerting/cp-*.yaml` keep `url: -`. Fill in the real URLs on the host only.
+
 ### 2. Choose Deployment Configuration
 
 Select and configure the appropriate Docker Compose file based on your needs:

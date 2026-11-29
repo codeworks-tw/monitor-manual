@@ -37,7 +37,6 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
    ```shell
    # Replace 'username' and 'password' with your desired credentials
    echo "(username):$(echo -n '(password)' | openssl passwd -apr1 -stdin)" > .htpasswd
-   # echo "cw:$(echo -n '***REMOVED***' | openssl passwd -apr1 -stdin)" > .htpasswd
    ```
 
 ### 3. Start the Containers
