@@ -8,8 +8,7 @@ scrape_configs:
   # for localhost test
   #- job_name: "prometheus"
   #  static_configs:
-  #    - targets: ["localhost:9090"]
-      
+  #    - targets: ["localhost:9090"]      
   #- job_name: "grafana"
   #  static_configs:
   #    - targets: ["grafana:3000"]
@@ -23,17 +22,9 @@ scrape_configs:
     metrics_path: "/node/metrics"
     static_configs:
       # could add more targets here
-      # - targets: ['monitor_nginx:80']
-      #   labels:
-      #     group: 'local'
-      #     source: 'node'
-      - targets: ['13.114.226.250:8080']
+      - targets: ['localhost:8080']
         labels:
-          group: 'test-dev'
-          source: 'node'
-      - targets: ['43.207.59.71:8080']
-        labels:
-          group: 'test-dev-2'
+          group: 'local'
           source: 'node'
   - job_name: 'docker-status'
     basic_auth:
@@ -43,15 +34,7 @@ scrape_configs:
     metrics_path: "/cadvisor/metrics"
     static_configs:
       # could add more targets here
-      # - targets: ['monitor_nginx:80']
-      #   labels:
-      #     group: 'local'
-      #     source: 'docker'
-      - targets: ['13.114.226.250:8080']
+      - targets: ['localhost:8080']
         labels:
-          group: 'test-dev'
-          source: 'docker'
-      - targets: ['43.207.59.71:8080']
-        labels:
-          group: 'test-dev-2'
+          group: 'local'
           source: 'docker'
