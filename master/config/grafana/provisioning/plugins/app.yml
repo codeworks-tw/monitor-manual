@@ -165,4 +165,7 @@ apps:
       # If this option is set, ensure that the `appUrl` is reachable is from remote 
       # chrome instance
       #
-      remoteChromeUrl: 'ws://localhost:9222'
+      # remoteChromeUrl: 'ws://localhost:9222'
+      remoteChromeUrl:  'ws://10.139.0.3:9222'
+
+
